@@ -9,6 +9,16 @@ DOSSIER_DATA = Path(__file__).parent / "data"
 st.set_page_config(page_title="Console fraude", page_icon="🛡️", layout="wide")
 
 
+def fr(valeur, decimales=0, suffixe="", signe=False):
+    """Nombre au format français : espace pour les milliers, virgule décimale."""
+    texte = f"{valeur:{'+' if signe else ''},.{decimales}f}"
+    return texte.replace(",", "\u202f").replace(".", ",") + suffixe
+
+
+MOIS_FR = ["janvier", "février", "mars", "avril", "mai", "juin", "juillet",
+           "août", "septembre", "octobre", "novembre", "décembre"]
+
+
 @st.cache_data
 def charger_donnees():
     kpis = pd.read_parquet(DOSSIER_DATA / "kpis_journaliers.parquet")
@@ -44,14 +54,14 @@ with onglet_bord:
 
     st.subheader("Modèle de ML contre règle métier R1")
     c1, c2, c3, c4 = st.columns(4)
-    c1.metric("Montant fraudé intercepté", f"{m['rappel_montant']:.1%}",
-              f"{(m['rappel_montant'] - r['rappel_montant']) * 100:+.1f} pts vs R1")
-    c2.metric("Précision des alertes", f"{m['precision']:.1%}",
-              f"{(m['precision'] - r['precision']) * 100:+.1f} pts vs R1")
-    c3.metric("Alertes par jour", f"{m['par_jour']:.1f}",
-              f"{m['par_jour'] - r['par_jour']:+.1f} vs R1", delta_color="inverse")
-    c4.metric("Fausses alertes", f"{m['fausses']:,.0f}",
-              f"{m['fausses'] / r['fausses'] - 1:+.0%} vs R1", delta_color="inverse")
+    c1.metric("Montant fraudé intercepté", fr(m["rappel_montant"] * 100, 1, " %"),
+              fr((m["rappel_montant"] - r["rappel_montant"]) * 100, 1, " pts vs R1", signe=True))
+    c2.metric("Précision des alertes", fr(m["precision"] * 100, 1, " %"),
+              fr((m["precision"] - r["precision"]) * 100, 1, " pts vs R1", signe=True))
+    c3.metric("Alertes par jour", fr(m["par_jour"], 1),
+              fr(m["par_jour"] - r["par_jour"], 1, " vs R1", signe=True), delta_color="inverse")
+    c4.metric("Fausses alertes", fr(m["fausses"]),
+              fr((m["fausses"] / r["fausses"] - 1) * 100, 0, " % vs R1", signe=True), delta_color="inverse")
 
     st.subheader("Fausses alertes par semaine")
     hebdo = kpis.set_index("date").resample("W").sum()
@@ -64,4 +74,8 @@ with onglet_bord:
                "qu'il y ait de la fraude ou non.")
 
 with onglet_alertes:
-    st.info("En construction : ce sera la sous-étape 6.2.")
+    st.info("**Bientôt disponible.** Cet onglet présentera les alertes du mois de "
+            f"{MOIS_FR[pd.Period(parametres['mois']).month - 1]} {pd.Period(parametres['mois']).year}, triées par score de risque, avec pour chacune "
+            "les facteurs qui expliquent l'alerte (SHAP) et une note d'analyste rédigée par l'assistant IA.\n\n"
+            "En attendant, des exemples de notes sont visibles dans le notebook "
+            "[08 · Assistant IA](https://github.com/rtrixy/fraud-detection-rules-vs-ml/blob/main/notebooks/08_assistant_ia.ipynb).")

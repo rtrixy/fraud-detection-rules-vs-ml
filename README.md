@@ -1,8 +1,8 @@
 # Détection de fraude à la carte bancaire : règles métier vs machine learning
 
-> **En bref** : sur 6 mois de transactions jamais vues par le modèle, un gradient boosting intercepte **99 % du montant fraudé** avec **54 % de précision**. La meilleure règle métier, elle, atteint 83 % et 30 %, avec **43 % de fausses alertes en plus** pour une charge de travail équivalente.
+> **En bref** : sur 6 mois de transactions jamais vues par le modèle, un gradient boosting intercepte **99 % du montant fraudé** avec **54 % de précision**. La meilleure règle métier, elle, atteint 83 % et 30 %, avec **74 % de fausses alertes en plus** pour une charge de travail équivalente.
 
-🚧 **Projet en cours** : l'application Streamlit est fonctionnelle pour le tableau de bord. La file d'alertes, avec les explications SHAP et les notes rédigées par l'assistant IA, est en cours de développement.
+**Application** : un tableau de bord Streamlit compare le modèle et la règle sur la période de test. Une file d'alertes, avec les explications SHAP et les notes rédigées par l'assistant IA, est en cours d'ajout.
 
 ## Contexte
 Je me place dans le rôle d'un analyste data au sein de l'équipe fraude d'un acteur du paiement par carte (en ligne et en magasin).
@@ -49,8 +49,8 @@ Période de test : juin à décembre 2020. Le seuil d'alerte a été fixé à l'
 4. **Règles métier** : un jeu de règles d'analyste fraude, évalué sous contrainte de budget d'alertes.
 5. **Machine learning** : régression logistique puis gradient boosting (`HistGradientBoostingClassifier`), avec une validation temporelle (2019 pour l'apprentissage, début 2020 pour la validation, fin 2020 pour le test).
 6. **Explicabilité** : valeurs SHAP au global et transaction par transaction.
-7. **Application Streamlit** : un tableau de bord qui compare le modèle et la règle, et une file d'alertes *(en cours)*.
-8. **Assistant IA** : il rédige une note d'analyste pour chaque alerte (avec Claude Haiku). Le niveau de risque et l'action recommandée sont **calculés à partir du score du modèle, pas décidés par le LLM**. Celui-ci se contente de les expliquer à partir des facteurs aggravants et atténuants.
+7. **Application Streamlit** : un tableau de bord qui compare le modèle et la règle, et une file d'alertes *(en cours d'ajout)*.
+8. **Assistant IA** : il rédige une note d'analyste pour chaque alerte (avec Claude Haiku, voir le notebook 08). Le niveau de risque et l'action recommandée sont **calculés à partir du score du modèle, pas décidés par le LLM**. Celui-ci se contente de les expliquer à partir des facteurs aggravants et atténuants.
 
 ## Données
 Dataset Kaggle [Credit Card Transactions Fraud Detection](https://www.kaggle.com/datasets/kartik2112/fraud-detection) : environ 1,85 million de transactions sur 2019-2020.
@@ -61,9 +61,9 @@ Les données ne sont pas versionnées dans ce dépôt. Pour relancer les noteboo
 
 ## Structure du projet
 ```
-├── notebooks/      # analyses pas à pas (01 à 07)
+├── notebooks/      # analyses pas à pas (01 à 08)
 ├── src/            # code réutilisable : variables, évaluation, explications SHAP, assistant IA
-├── app/            # application Streamlit et ses données agrégées
+├── app/            # application Streamlit, ses données agrégées et ses dépendances
 ├── models/         # modèle entraîné
 ├── reports/        # figures et tableaux de résultats
 └── data/           # données brutes et transformées (non versionnées)

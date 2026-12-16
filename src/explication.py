@@ -53,7 +53,7 @@ class Explicateur:
 
     def expliquer(self, df):
         """Contributions SHAP au format long : une ligne par transaction et par variable."""
-        valeurs = self.explainer(self.vers_numerique(df))
+        valeurs = self.explainer(self.vers_numerique(df), silent=True)
         lisible = self.preparer(df)
         lignes = []
         for i, trans_num in enumerate(df["trans_num"]):
