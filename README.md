@@ -83,5 +83,3 @@ Pour l'assistant IA, créer un fichier `.env` à la racine en suivant `.env.exam
 ## Stack
 Python · pandas · scikit-learn · SHAP · Streamlit · API Anthropic (Claude)
 
-## Auteur
-**Rudy Tripier**, analyste fraude et paiement, en reconversion data.
